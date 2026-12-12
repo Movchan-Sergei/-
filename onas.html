@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Игровая коллекция — Каталог</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="main-nav">
+    <div class="nav-header">
+      <button class="hamburger" id="hamburger">☰</button>
+      <ul class="nav-list" id="nav-list">
+        <li><a href="index.html"> Главная</a></li>
+        <li><a href="onas.html"> Каталог</a></li>
+        <li><a href="Contakt.html"> Контакты</a></li>
+        <li><a href="admin.html"> Админ</a></li>
+      </ul>
+    </div>
+    <div class="nav-actions">
+      <button id="theme-toggle" class="theme-btn">🌙</button>
+      <button id="login-btn" class="login-btn">🔐 Войти</button>
+      <div id="user-menu" class="user-menu" style="display:none;">
+        <span id="user-display-name" class="user-name">Пользователь</span>
+        <button id="logout-btn" class="logout-btn-small">Выйти</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="auth-modal" id="auth-modal">
+    <div class="auth-modal-window">
+      <button class="modal-close" id="modal-close">✕</button>
+      <h2 class="auth-title">🔐 Добро пожаловать!</h2>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Вход</button>
+        <button class="auth-tab" data-tab="register">Регистрация</button>
+      </div>
+      <form id="login-form" class="auth-form active">
+        <div class="form-group">
+          <label for="login-email">Email:</label>
+          <input type="email" id="login-email" placeholder="example@mail.ru" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Пароль:</label>
+          <input type="password" id="login-password" placeholder="••••••" required>
+        </div>
+        <button type="submit" class="auth-btn">Войти</button>
+      </form>
+      <form id="register-form" class="auth-form">
+        <div class="form-group">
+          <label for="register-name">Имя:</label>
+          <input type="text" id="register-name" placeholder="Ваше имя" required>
+        </div>
+        <div class="form-group">
+          <label for="register-email">Email:</label>
+          <input type="email" id="register-email" placeholder="example@mail.ru" required>
+        </div>
+        <div class="form-group">
+          <label for="register-password">Пароль (мин. 6):</label>
+          <input type="password" id="register-password" placeholder="••••••" minlength="6" required>
+        </div>
+        <button type="submit" class="auth-btn">Зарегистрироваться</button>
+      </form>
+    </div>
+  </div>
+
+  <main class="page-catalog">
+    <h1>🎮 Каталог игр</h1>
+
+    <div class="my-status-tabs" id="my-status-tabs" style="display:none;">
+      <button class="status-filter-btn active" data-filter="all">Все</button>
+      <button class="status-filter-btn" data-filter="wishlist">🕐 Хочу</button>
+      <button class="status-filter-btn" data-filter="playing">🎮 Играю</button>
+      <button class="status-filter-btn" data-filter="completed">✅ Прошёл</button>
+    </div>
+
+    <section class="filters-section">
+      <div class="filters-grid">
+        <div class="filter-group">
+          <label for="search-input">Поиск по названию:</label>
+          <input type="text" id="search-input" placeholder="Введите название...">
+        </div>
+        <div class="filter-group">
+          <label for="genre-filter">Жанр:</label>
+          <select id="genre-filter">
+            <option value="">Все жанры</option>
+            <option value="RPG">RPG</option>
+            <option value="MOBA">MOBA</option>
+            <option value="Шутер">Шутер</option>
+            <option value="Battle Royale">Battle Royale</option>
+            <option value="Roguelike">Roguelike</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="rating-filter">Мин. рейтинг:</label>
+          <input type="number" id="rating-filter" min="0" max="10" step="0.5" placeholder="0">
+        </div>
+        <div class="filter-group">
+          <label for="sort-filter">Сортировка:</label>
+          <select id="sort-filter">
+            <option value="default">По умолчанию</option>
+            <option value="rating-desc">Рейтинг ↓</option>
+            <option value="rating-asc">Рейтинг ↑</option>
+            <option value="title-asc">Название А-Я</option>
+            <option value="title-desc">Название Я-А</option>
+          </select>
+        </div>
+      </div>
+      <div class="filters-actions">
+        <button id="reset-filters" class="reset-btn">🔄 Сбросить</button>
+        <span id="results-count" class="results-count">Найдено: 0</span>
+      </div>
+    </section>
+
+    <div class="card-container" id="games-container">
+      <p id="loading">Загрузка игр...</p>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="details-modal">
+    <div class="modal-window">
+      <button class="modal-close" id="details-close">✕</button>
+      <div id="details-content"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>© 2026 Игровая коллекция · Курсовая работа</p>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+    import { getFirestore } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+    import { getAuth } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBrvvFWC0NezazY11_gDPMpd0t7xLAg9EE",
+      authDomain: "kakhotite-e00a8.firebaseapp.com",
+      projectId: "kakhotite-e00a8",
+      storageBucket: "kakhotite-e00a8.firebasestorage.app",
+      messagingSenderId: "746051104441",
+      appId: "1:746051104441:web:ce021a5614c2ef1f59b568",
+      measurementId: "G-GXLCNL2HSP"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    window.db = getFirestore(app);
+    window.auth = getAuth(app);
+    window.firebaseReady = true;
+  </script>
+  <script type="module" src="js/script.js"></script>
+</body>
+</html>

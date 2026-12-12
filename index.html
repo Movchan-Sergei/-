@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Игровая коллекция — Главная</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+      <!-- ИНФО-ПЛАШКА (МОДАЛЬНОЕ ОКНО) -->
+  <div class="info-overlay" id="info-overlay">
+    <div class="info-popup">
+      <h2>👋 Добро пожаловать в Игровую Коллекцию!</h2>
+      <p>Этот сайт создан для настоящих геймеров. Здесь вы можете вести свой личный трекер игр: отмечать, во что вы играете прямо сейчас, что уже успешно прошли, а что только планируете добавить в свой вишлист. Все ваши отметки надежно сохраняются в облаке!</p>
+      <p>/ᐠ - ˕ -マ</p>
+      <button class="info-btn-ok" id="close-popup-btn">Понятно, поехали!</button>
+    </div>
+  </div>
+
+    <nav class="main-nav">
+    <div class="nav-header">
+      <button class="hamburger" id="hamburger">☰</button>
+      <ul class="nav-list" id="nav-list">
+        <li><a href="index.html"> Главная</a></li>
+        <li><a href="onas.html"> Каталог</a></li>
+        <li><a href="Contakt.html"> Контакты</a></li>
+        <li><a href="admin.html"> Админ</a></li>
+      </ul>
+    </div>
+    <div class="nav-actions">
+      <button id="theme-toggle" class="theme-btn">🌙</button>
+      <button id="login-btn" class="login-btn">🔐 Войти</button>
+      <div id="user-menu" class="user-menu" style="display:none;">
+        <span id="user-display-name" class="user-name">Пользователь</span>
+        <button id="logout-btn" class="logout-btn-small">Выйти</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="auth-modal" id="auth-modal">
+    <div class="auth-modal-window">
+      <button class="modal-close" id="modal-close">✕</button>
+      <h2 class="auth-title">🔐 Добро пожаловать!</h2>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Вход</button>
+        <button class="auth-tab" data-tab="register">Регистрация</button>
+      </div>
+      <form id="login-form" class="auth-form active">
+        <div class="form-group">
+          <label for="login-email">Email:</label>
+          <input type="email" id="login-email" placeholder="example@mail.ru" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Пароль:</label>
+          <input type="password" id="login-password" placeholder="••••••" required>
+        </div>
+        <button type="submit" class="auth-btn">Войти</button>
+      </form>
+      <form id="register-form" class="auth-form">
+        <div class="form-group">
+          <label for="register-name">Имя:</label>
+          <input type="text" id="register-name" placeholder="Ваше имя" required>
+        </div>
+        <div class="form-group">
+          <label for="register-email">Email:</label>
+          <input type="email" id="register-email" placeholder="example@mail.ru" required>
+        </div>
+        <div class="form-group">
+          <label for="register-password">Пароль (мин. 6):</label>
+          <input type="password" id="register-password" placeholder="••••••" minlength="6" required>
+        </div>
+        <button type="submit" class="auth-btn">Зарегистрироваться</button>
+      </form>
+    </div>
+  </div>
+
+  <main class="page-home">
+
+    <section class="hero">
+      <h1>🎮 Игровая коллекция</h1>
+      <p class="hero-sub">
+        Отмечай, во что играешь сейчас, что уже прошёл и что только хочешь попробовать.
+        Всё в одном месте, всё сохраняется в облаке.
+      </p>
+      <a href="onas.html" class="hero-btn">Перейти в каталог →</a>
+    </section>
+
+    <section class="recent-section">
+      <h2> Недавно добавленные</h2>
+      <div class="card-container" id="recent-games">
+        <p id="loading">Загрузка...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Игровая коллекция · Курсовая работа</p>
+  </footer>
+
+  <!-- Firebase init (инлайн) -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+    import { getFirestore } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+    import { getAuth } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBrvvFWC0NezazY11_gDPMpd0t7xLAg9EE",
+      authDomain: "kakhotite-e00a8.firebaseapp.com",
+      projectId: "kakhotite-e00a8",
+      storageBucket: "kakhotite-e00a8.firebasestorage.app",
+      messagingSenderId: "746051104441",
+      appId: "1:746051104441:web:ce021a5614c2ef1f59b568",
+      measurementId: "G-GXLCNL2HSP"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    window.db = getFirestore(app);
+    window.auth = getAuth(app);
+    window.firebaseReady = true;
+    console.log('✅ Firebase готов');
+  </script>
+  <script type="module" src="js/script.js"></script>
+</body>
+</html>
